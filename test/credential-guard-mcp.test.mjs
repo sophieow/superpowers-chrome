@@ -1,3 +1,4 @@
+import { realChromeSkipReason } from './helpers/real-chrome.mjs';
 /**
  * End-to-end: the bundled MCP server driving a real headless Chrome must
  * not copy credential-shaped page content into the session dir or into
@@ -272,7 +273,7 @@ function assertNoLeak(text) {
   assert.ok(!text.includes(SECRET_HEADING), `page text leaked into tool result:\n${text}`);
 }
 
-describe('credential guard through the MCP server (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('credential guard through the MCP server (real Chrome)', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let server;
   before(async () => { server = await startServer(); });
   after(async () => { await server?.stop(); });
@@ -398,7 +399,7 @@ describe('credential guard through the MCP server (real Chrome)', { skip: !CHROM
   });
 });
 
-describe('SUPERPOWERS_CHROME_ALLOW_CREDENTIAL_CAPTURE=1 (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('SUPERPOWERS_CHROME_ALLOW_CREDENTIAL_CAPTURE=1 (real Chrome)', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let server;
   before(async () => { server = await startServer({ SUPERPOWERS_CHROME_ALLOW_CREDENTIAL_CAPTURE: '1' }); });
   after(async () => { await server?.stop(); });
@@ -422,7 +423,7 @@ describe('SUPERPOWERS_CHROME_ALLOW_CREDENTIAL_CAPTURE=1 (real Chrome)', { skip: 
 // The data-sen-secret marker with content that matches no TOKEN_PATTERNS
 // (a bare base32 seed): eval, extract and attr must refuse it, the same as
 // screenshot/capture.
-describe('data-sen-secret marker with no token-shaped content (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('data-sen-secret marker with no token-shaped content (real Chrome)', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let server;
   before(async () => { server = await startServer(); });
   after(async () => { await server?.stop(); });
@@ -583,7 +584,7 @@ describe('data-sen-secret marker with no token-shaped content (real Chrome)', { 
 
 describe(
   'SUPERPOWERS_CHROME_ALLOW_CREDENTIAL_CAPTURE=1 restores eval/extract/attr on a data-sen-secret page (real Chrome)',
-  { skip: !CHROME_AVAILABLE && 'Chrome not installed' },
+  { skip: realChromeSkipReason(CHROME_AVAILABLE) },
   () => {
     let server;
     before(async () => { server = await startServer({ SUPERPOWERS_CHROME_ALLOW_CREDENTIAL_CAPTURE: '1' }); });
@@ -613,7 +614,7 @@ describe(
 // code can stamp a broker nonce onto an unmarked digit-input box right
 // after capturing a seed on the same (now marked) page. See
 // skills/browsing/lib/set-attribute.js for the design.
-describe('set_attr (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('set_attr (real Chrome)', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let server;
   before(async () => { server = await startServer(); });
   after(async () => { await server?.stop(); });
@@ -790,7 +791,7 @@ describe('set_attr (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not inst
 // absolute URL -- on every ordinary, unmarked page, not just marked ones.
 // Not credential-guard-specific, but it exercises the same inert-clone
 // path as the marker tests in this file.
-describe('extract markdown resolves relative href against the live page (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('extract markdown resolves relative href against the live page (real Chrome)', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let server;
   let dir;
 
@@ -835,7 +836,7 @@ describe('extract markdown resolves relative href against the live page (real Ch
 // Real file:// pages (not data: URLs -- object/embed same-origin access
 // needs a real hierarchical origin), with --allow-file-access-from-files
 // so a file:// page can load a file:// subresource at all.
-describe('eval and screenshot see a marker inside a same-origin OBJECT/EMBED (real Chrome)', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('eval and screenshot see a marker inside a same-origin OBJECT/EMBED (real Chrome)', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let server;
   let dir;
   const EMBED_PAGES = {

@@ -1,3 +1,4 @@
+import { realChromeSkipReason } from './helpers/real-chrome.mjs';
 import { describe, it, before, after } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { createRequire } from 'node:module';
@@ -74,7 +75,7 @@ function resolveProfileDir(profileName) {
   return path.join(base, 'superpowers', 'browser-profiles', profileName);
 }
 
-describe('dialog handling — real Chrome smoke', { skip: !CHROME_AVAILABLE && 'Chrome not installed' }, () => {
+describe('dialog handling — real Chrome smoke', { skip: realChromeSkipReason(CHROME_AVAILABLE) }, () => {
   let session;
   let profileName;
   let wsUrl; // ws debugger URL for tab 0, resolved once in before()

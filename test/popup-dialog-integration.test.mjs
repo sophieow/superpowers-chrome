@@ -1,3 +1,4 @@
+import { realChromeSkipReason } from './helpers/real-chrome.mjs';
 /**
  * Integration test: popup with synchronously-fired dialog — Phase F headline win.
  *
@@ -121,7 +122,7 @@ function startFixtureServer() {
 // ---------------------------------------------------------------------------
 
 describe('popup dialog integration (Phase F headline win)', {
-  skip: !CHROME_AVAILABLE && 'Chrome not installed',
+  skip: realChromeSkipReason(CHROME_AVAILABLE),
   timeout: 30000,
 }, () => {
   let fixtureServer;
