@@ -261,3 +261,15 @@ See [mcp/README.md](mcp/README.md) for complete documentation.
 ## License
 
 MIT
+
+## Local validation
+
+Run `npm test` for lint, bundle freshness and the tests that do not launch a
+real browser. Real-Chrome suites report an explicit skip in that run.
+`npm run test:browser` runs those integration suites serially; it uses temporary
+profiles and includes one headed-window scenario. Run it deliberately before
+releasing browser changes, then verify that its task-owned Chrome processes have
+exited. Do not use the owner's everyday profile for tests.
+
+Bundle verification builds in a temporary directory and leaves `mcp/dist/`
+untouched, including after a failed build.

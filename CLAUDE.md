@@ -175,7 +175,7 @@ Plugin auto-updates from marketplace when user has it installed.
 
 ## Agent-driven test scenarios
 
-The unit suite (`npm test`) verifies code correctness. The scenarios under `tests/scenarios/` verify the **agent experience** — that a Claude Code session with the plugin loaded can use it to do realistic browser work end-to-end. These caught at least one real bug (the autoAttach session cache disconnect, fix in commit `20490af`) that the unit tests missed because they manipulate state directly rather than going through the MCP layer.
+The default suite (`npm test`) runs lint, bundle freshness and tests without launching real Chrome. Run `npm run test:browser` explicitly for the serial real-browser integration suites (including a headed-window check). The scenarios under `tests/scenarios/` verify the **agent experience** — that a Claude Code session with the plugin loaded can use it to do realistic browser work end-to-end. These caught at least one real bug (the autoAttach session cache disconnect, fix in commit `20490af`) that the unit tests missed because they manipulate state directly rather than going through the MCP layer.
 
 ### Running scenarios via Claude Session Driver
 
